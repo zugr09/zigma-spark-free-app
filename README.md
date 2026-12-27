@@ -7,9 +7,14 @@
   <a href="https://github.com/zugr09/zigma-spark-free-app/releases">
     <img src="https://img.shields.io/github/downloads/zugr09/zigma-spark-free-app/total?style=flat-square&color=blue" alt="Downloads">
   </a>
-  <img src="https://img.shields.io/badge/Platform-Android-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android">
-  <img src="https://img.shields.io/badge/Theme-OLED%20%23000000-000000?style=flat-square" alt="OLED">
+  <a href="https://github.com/zugr09/zigma-spark-free-app/blob/main/LICENSE">
+    <img src="https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square" alt="License: MIT">
+  </a>
+  <img src="https://img.shields.io/badge/Platform-Android-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Platform">
+  <img src="https://img.shields.io/badge/Theme-OLED_%23000000-000000?style=flat-square" alt="Theme">
 </p>
+
+
 
 
 Удобный нативный Android-клиент для локального и удалённого управления роботами-пылесосами на открытой прошивке [Zigma-Spark-980-Free](https://github.com/bultza/zigma-spark-980-free) (**Redmond RV-R670S**, **Zigma Spark 980**, **OKAMI U100 Plus**, **RoboJet X-One** и совместимые модели).
