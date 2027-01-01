@@ -148,6 +148,74 @@ class MainActivity : Activity() {
                 "proxy_pass" -> "Mot de passe"
                 else -> key
             }
+            "de" -> when (key) {
+                "local_net" -> "Lokales Netzwerk"
+                "light" -> "Hell"
+                "searching" -> "Suche nach Roboter..."
+                "scanning_init" -> "Scanne lokales Netzwerk (Port 8765)"
+                "retry" -> "Suche wiederholen"
+                "manual" -> "IP oder Domain eingeben"
+                "connecting" -> "Verbinde mit Roboter..."
+                "checking_saved" -> "Prüfe gespeicherte Adresse"
+                "scanning_range" -> "Scanne %s.1 — %s.254 (Port 8765)"
+                "not_found" -> "Roboter nicht gefunden"
+                "check_wifi" -> "WLAN prüfen oder Adresse manuell eingeben"
+                "pwd_hint" -> "Passwort des Roboter-Panels"
+                "found_title" -> "%s gefunden (%s)"
+                "save_pwd_msg" -> "Passwort für automatische Anmeldung speichern?"
+                "connect" -> "Verbinden"
+                "later" -> "Später"
+                "enter_addr" -> "IP-Adresse oder Domain eingeben:"
+                "addr_hint" -> "192.168.1.50 oder robot.domain.de"
+                "access_pwd" -> "Zugangspasswort:"
+                "web_pwd_hint" -> "Web-Passwort"
+                "local_scan" -> "🔍 Lokale Suche"
+                "conn_title" -> "Roboter-Verbindung"
+                "save" -> "Speichern"
+                "cancel" -> "Abbrechen"
+                "st_online" -> "● Online · "
+                "st_sleep" -> "● Schlaf · "
+                "st_offline" -> "● Offline · "
+                "st_wait" -> "● Verbinde · "
+                "proxy_auth_title" -> "Proxy-Authentifizierung"
+                "proxy_user" -> "Benutzername"
+                "proxy_pass" -> "Passwort"
+                else -> key
+            }
+            "pl" -> when (key) {
+                "local_net" -> "Sieć lokalna"
+                "light" -> "Jasny"
+                "searching" -> "Szukanie robota..."
+                "scanning_init" -> "Skanowanie sieci lokalnej (port 8765)"
+                "retry" -> "Ponów wyszukiwanie"
+                "manual" -> "Wpisz IP lub domenę"
+                "connecting" -> "Łączenie z robotem..."
+                "checking_saved" -> "Sprawdzanie zapisanego adresu"
+                "scanning_range" -> "Skanowanie %s.1 — %s.254 (port 8765)"
+                "not_found" -> "Nie znaleziono robota"
+                "check_wifi" -> "Sprawdź Wi-Fi lub wpisz adres ręcznie"
+                "pwd_hint" -> "Hasło panelu robota"
+                "found_title" -> "Znaleziono %s (%s)"
+                "save_pwd_msg" -> "Zapisać hasło do automatycznego logowania?"
+                "connect" -> "Połącz"
+                "later" -> "Później"
+                "enter_addr" -> "Wpisz adres IP lub domenę:"
+                "addr_hint" -> "192.168.1.50 lub robot.domena.pl"
+                "access_pwd" -> "Hasło dostępu:"
+                "web_pwd_hint" -> "Hasło panelu web"
+                "local_scan" -> "🔍 Skanowanie lokalne"
+                "conn_title" -> "Połączenie z robotem"
+                "save" -> "Zapisz"
+                "cancel" -> "Anuluj"
+                "st_online" -> "● Online · "
+                "st_sleep" -> "● Uśpienie · "
+                "st_offline" -> "● Brak połączenia · "
+                "st_wait" -> "● Łączenie · "
+                "proxy_auth_title" -> "Uwierzytelnianie proxy"
+                "proxy_user" -> "Login"
+                "proxy_pass" -> "Hasło"
+                else -> key
+            }
             else -> when (key) {
                 "local_net" -> "Local network"
                 "light" -> "Light"
@@ -280,6 +348,7 @@ class MainActivity : Activity() {
                 topBar.setBackgroundColor(if (darkWebMode) Color.parseColor("#000000") else Color.parseColor("#FFFFFF"))
                 titleText.setTextColor(if (darkWebMode) Color.parseColor("#E8EAED") else Color.parseColor("#111111"))
                 settingsBtn.setTextColor(if (darkWebMode) Color.parseColor("#E8EAED") else Color.parseColor("#111111"))
+                applyNativeStyle()
                 webView.reload()
             }
         }
@@ -343,7 +412,9 @@ class MainActivity : Activity() {
                             conn.readTimeout = 3000
                             val origCss = conn.inputStream.bufferedReader().use { it.readText() }
                             conn.disconnect()
-                            val combined = origCss + "\n\n" + buildMobileCss()
+                            val combined = origCss + "
+
+" + buildMobileCss()
                             WebResourceResponse(
                                 "text/css",
                                 "UTF-8",
@@ -759,16 +830,30 @@ class MainActivity : Activity() {
 
     private fun buildMobileCss(): String {
         val oledCss = if (darkWebMode) """
-            :root {
-                color-scheme: only light !important;
-                --paper: #000000 !important;
-                --white: #0c0d0c !important;
+            :root, :root[data-theme="dark"], :root[data-theme="light"], html, html[data-theme="dark"] {
+                color-scheme: dark !important;
+                --bg: #000000 !important;
+                --surface: #0c0d0c !important;
+                --surface-2: #060706 !important;
+                --surface-3: #141715 !important;
+                --surface-glass: rgba(10, 12, 11, 0.96) !important;
                 --ink: #e8eaed !important;
+                --ink-2: #c3c5cb !important;
                 --muted: #9aa0a6 !important;
-                --green: #4caf50 !important;
-                --soft-green: #142416 !important;
+                --faint: #6d7078 !important;
                 --line: #222624 !important;
+                --line-strong: #2c322f !important;
+                --accent: #4caf50 !important;
+                --accent-strong: #3d8b40 !important;
+                --accent-soft: #142416 !important;
+                --accent-ink: #6fe3ac !important;
+                --btn-bg: #141715 !important;
+                --btn-hover: #1c201e !important;
+                --btn-active: #242926 !important;
+                --shadow-sm: none !important;
                 --shadow: none !important;
+                --map-bg: #060706 !important;
+                --map-free: #111312 !important;
             }
             html, html body, html body main, html body .page, html body .map-stage, html body .map-empty {
                 background-color: #000000 !important;
@@ -788,7 +873,8 @@ class MainActivity : Activity() {
             }
             html body .stats-row, html body .map-panel, html body .robot-card,
             html body .settings-card, html body .schedule-row, html body .activity-list,
-            html body .saved-map-card, html body .external-cron-entry, html body dialog {
+            html body .saved-map-card, html body .external-cron-entry, html body dialog,
+            html body .stat.metric-card {
                 background: #0c0d0c !important;
                 border-color: #222624 !important;
                 color: #e8eaed !important;
@@ -796,7 +882,7 @@ class MainActivity : Activity() {
             html body .next-routine, html body .schedule-banner, html body .robot-summary,
             html body .recent-event, html body .secondary-controls button, html body .stat-icon,
             html body .tiny-badge, html body .mode-badge, html body .saved-map-preview,
-            html body .cron-details pre, html body .room-chip {
+            html body .cron-details pre, html body .room-chip, html body .cleaning-report {
                 background: #141715 !important;
                 border-color: #262b28 !important;
                 color: #d2d7d3 !important;
@@ -814,8 +900,32 @@ class MainActivity : Activity() {
                 color: #9aa0a6 !important;
             }
         """.trimIndent() else """
-            :root {
-                color-scheme: only light !important;
+            :root, :root[data-theme="light"], :root[data-theme="dark"], html, html[data-theme="dark"] {
+                color-scheme: light !important;
+                --bg: #f3f6f2 !important;
+                --surface: #ffffff !important;
+                --surface-2: #f4f7f3 !important;
+                --surface-3: #e8efe9 !important;
+                --surface-glass: rgba(250, 252, 249, 0.94) !important;
+                --ink: #17231d !important;
+                --ink-2: #3c4e45 !important;
+                --muted: #5f7368 !important;
+                --faint: #73867c !important;
+                --line: #e1e8e2 !important;
+                --line-strong: #cbd7ce !important;
+                --accent: #2f6b4f !important;
+                --accent-strong: #1f513b !important;
+                --accent-soft: #e3efe7 !important;
+                --accent-ink: #23543d !important;
+                --btn-bg: #ffffff !important;
+                --btn-hover: #edf3ee !important;
+                --btn-active: #e2ece5 !important;
+                --map-bg: #eef3ee !important;
+                --map-free: #f7f9f5 !important;
+            }
+            html, html body, html body main, html body .page {
+                background-color: #f3f6f2 !important;
+                color: #17231d !important;
             }
         """.trimIndent()
 
@@ -909,8 +1019,8 @@ class MainActivity : Activity() {
                 width: 100% !important;
             }
 
-            @media (max-width: 700px) {
-                :root { --mobile-nav-height: 112px !important; }
+            @media (max-width: 760px) {
+                :root { --mobile-nav-height: 112px !important; --nav-h: 112px !important; }
                 html body .sidebar {
                     height: var(--mobile-nav-height) !important;
                     padding: 6px 8px !important;
@@ -942,16 +1052,39 @@ class MainActivity : Activity() {
     }
 
     private fun applyNativeStyle() {
-        val script = "(function(){ var m=document.querySelector('meta[name=color-scheme]'); if(!m){m=document.createElement('meta');m.name='color-scheme';(document.head||document.documentElement).appendChild(m);} m.content='only light'; })();"
+        val targetTheme = if (darkWebMode) "dark" else "light"
+        val bgHex = if (darkWebMode) "#000000" else "#f3f6f2"
+        val script = """
+            (function(){
+                const theme = '$targetTheme';
+                try {
+                    localStorage.setItem('zigma-theme', theme);
+                    document.cookie = 'zigma-theme=' + theme + '; path=/; max-age=31536000';
+                } catch (e) {}
+                const root = document.documentElement;
+                if (root) {
+                    root.dataset.theme = theme;
+                    root.style.colorScheme = theme;
+                    root.style.backgroundColor = '$bgHex';
+                }
+                var m = document.querySelector('meta[name=color-scheme]');
+                if (!m) {
+                    m = document.createElement('meta');
+                    m.name = 'color-scheme';
+                    (document.head || document.documentElement).appendChild(m);
+                }
+                m.content = theme;
+            })();
+        """.trimIndent()
         webView.evaluateJavascript(script, null)
     }
 
     private fun injectAutoLoginAndReadName() {
         applyNativeStyle()
         val savedPass = prefs.getString("saved_pass", "") ?: ""
-        val escapedPass = savedPass.replace("\\", "\\\\").replace("'", "\\'")
+        val escapedPass = savedPass.replace("\", "\\").replace("'", "\'")
         val sysLang = Locale.getDefault().language.lowercase()
-        val targetLang = if (sysLang in listOf("ru", "en", "es", "de")) sysLang else "en"
+        val targetLang = if (sysLang in listOf("ru", "en", "es", "de", "pl")) sysLang else "en"
 
         val js = """
             (function(){
