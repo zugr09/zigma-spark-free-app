@@ -983,29 +983,49 @@ class MainActivity : Activity() {
             }
             html body .stats-row {
                 display: grid !important;
-                grid-template-columns: 1fr !important;
-                gap: 10px !important;
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 8px !important;
                 margin-bottom: 14px !important;
             }
-            html body .stat {
-                min-height: auto !important;
-                padding: 12px 14px !important;
-            }
+            html body .stat,
             html body .stat.metric-card {
                 display: grid !important;
-                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-                gap: 12px !important;
+                grid-template-columns: 1fr !important;
+                gap: 6px !important;
+                min-height: auto !important;
+                padding: 10px 12px !important;
+                min-width: 0 !important;
+                text-align: left !important;
+            }
+            html body .metric-card-title {
+                grid-column: 1 / -1 !important;
+                display: block !important;
+                font-size: 11px !important;
+                font-weight: 700 !important;
+                opacity: 0.7 !important;
+                margin-bottom: 2px !important;
             }
             html body .metric-pair {
+                display: grid !important;
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 8px !important;
+                width: 100% !important;
+                min-width: 0 !important;
+            }
+            html body .metric {
                 min-width: 0 !important;
             }
             html body .stat-label {
-                white-space: normal !important;
+                white-space: nowrap !important;
+                overflow: hidden !important;
+                text-overflow: ellipsis !important;
+                letter-spacing: -0.3px !important;
                 line-height: 1.2 !important;
-                font-size: 11px !important;
+                font-size: 9.5px !important;
             }
             html body .stat-value {
-                font-size: 20px !important;
+                font-size: 17px !important;
+                white-space: nowrap !important;
             }
             html body .control-layout {
                 display: flex !important;
