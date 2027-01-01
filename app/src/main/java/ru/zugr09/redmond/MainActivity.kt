@@ -412,9 +412,8 @@ class MainActivity : Activity() {
                             conn.readTimeout = 3000
                             val origCss = conn.inputStream.bufferedReader().use { it.readText() }
                             conn.disconnect()
-                            val combined = origCss + "
+                        val combined = origCss + "\n\n" + buildMobileCss()
 
-" + buildMobileCss()
                             WebResourceResponse(
                                 "text/css",
                                 "UTF-8",
@@ -1082,7 +1081,7 @@ class MainActivity : Activity() {
     private fun injectAutoLoginAndReadName() {
         applyNativeStyle()
         val savedPass = prefs.getString("saved_pass", "") ?: ""
-        val escapedPass = savedPass.replace("\", "\\").replace("'", "\'")
+        val escapedPass = savedPass.replace("\\", "\\\\").replace("'", "\\'")
         val sysLang = Locale.getDefault().language.lowercase()
         val targetLang = if (sysLang in listOf("ru", "en", "es", "de", "pl")) sysLang else "en"
 
