@@ -967,6 +967,13 @@ class MainActivity : Activity() {
                 margin: 4px 0 !important;
                 word-break: break-word !important;
             }
+            html body .page-heading-clock,
+            html body #clock {
+                display: none !important;
+            }
+            html body .page-heading-status {
+                width: 100% !important;
+            }
             html body .robot-summary {
                 margin-top: 2px !important;
                 white-space: normal !important;
@@ -974,25 +981,32 @@ class MainActivity : Activity() {
                 font-size: 11px !important;
                 width: 100% !important;
             }
-
             html body .stats-row {
                 display: grid !important;
-                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                grid-template-columns: 1fr !important;
+                gap: 10px !important;
                 margin-bottom: 14px !important;
             }
             html body .stat {
-                min-height: 76px !important;
+                min-height: auto !important;
                 padding: 12px 14px !important;
+            }
+            html body .stat.metric-card {
+                display: grid !important;
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 12px !important;
+            }
+            html body .metric-pair {
+                min-width: 0 !important;
             }
             html body .stat-label {
                 white-space: normal !important;
                 line-height: 1.2 !important;
-                font-size: 10px !important;
+                font-size: 11px !important;
             }
             html body .stat-value {
-                font-size: 21px !important;
+                font-size: 20px !important;
             }
-
             html body .control-layout {
                 display: flex !important;
                 flex-direction: column !important;
